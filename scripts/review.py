@@ -6,7 +6,9 @@ from google import genai
 
 # --- Configuration -----------------------------------------------------------
 
-MODEL = "gemini-2.5-pro"
+# gemini-2.5-pro is not available on the free tier (quota is 0); the Flash
+# models are the free-tier option.
+MODEL = "gemini-2.5-flash"
 # Gemini has a large context window, but keep the diff bounded so we never blow
 # up the request (or the bill) on an enormous PR.
 MAX_DIFF_CHARS = 200_000
